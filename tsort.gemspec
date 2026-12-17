@@ -23,7 +23,7 @@ Gem::Specification.new do |spec|
 
   dir, gemspec = File.split(__FILE__)
   excludes = %W[
-    :^/.git* :^/bin/ :^/test/ :^/spec/ :^/features/ :^/Gemfile :^/Rakefile
+    :^/.git* :^/bin/ :^/test/ :^/test_sig/ :^/spec/ :^/features/ :^/Gemfile :^/Rakefile
     :^/#{gemspec}
   ]
   spec.files = IO.popen(%w[git ls-files -z --] + excludes, chdir: dir) do |f|

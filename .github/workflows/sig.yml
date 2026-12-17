@@ -1,0 +1,20 @@
+name: sig
+
+on: [push, pull_request]
+
+jobs:
+  sig:
+    runs-on: ubuntu-latest
+    env:
+      BUNDLE_WITH: sig
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+      with:
+        bundler-cache: true
+        ruby-version: ruby
+    - name: Validate RBS
+      run: bundle exec rbs -I sig validate
+    - name: Run RBS test
+      run: bundle exec rake rbs:test
